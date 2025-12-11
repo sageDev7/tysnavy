@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traiber & Slipak | Estudio Jurídico</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========== VARIABLES ========== */
+        :root {
+            --color-primary: #2C3E50;
+            --color-secondary: #34495E;
+            --color-accent: #C9A35C;
+            --color-white: #2C3E50;
+            --color-gray-light: #34495E;
+            --color-gray: #95A5A6;
+            --color-gray-dark: #BDC3C7;
+            --color-bg-dark: #2C3E50;
+            --color-bg-darker: #1A252F;
+            --font-primary: 'Inter', sans-serif;
+            --font-secondary: 'Playfair Display', serif;
+            --transition: all 0.3s ease;
+        }
+
+        /* ========== RESET ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: #ECF0F1;
+            background-color: #2C3E50;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ========== UTILITIES ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section__subtitle {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #C9A35C;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .section__title {
+            font-family: var(--font-secondary);
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #ECF0F1;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section__description {
+            font-size: 1.125rem;
+            color: #95A5A6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .section__header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            border-radius: 0;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .btn--primary {
+            background-color: #C9A35C;
+            color: #2C3E50;
+        }
+
+        .btn--primary:hover {
+            background-color: #B49451;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(100, 100, 100, 0.15);
+        }
+
+        .btn--secondary {
+            background-color: transparent;
+            color: #C9A35C;
+            border: 2px solid #C9A35C;
+        }
+
+        .btn--secondary:hover {
+            background-color: #C9A35C;
+            color: #2C3E50;
+        }
+
+        .btn--large {
+            padding: 1.25rem 3rem;
+            font-size: 1rem;
+        }
+
+        .btn--full {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ========== LOGO ========== */
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-wrapper img {
+            height: 80px;
+            width: auto;
+            filter: brightness(0) saturate(100%) invert(74%) sepia(21%) saturate(736%) hue-rotate(359deg) brightness(92%) contrast(88%);
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: transparent;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            background-color: rgba(44, 62, 80, 0.98);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 110px;
+            padding: 1rem 0;
+            gap: 3rem;
+        }
+
+        .nav__list {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .nav__link {
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #BDC3C7;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #C9A35C;
+            transition: var(--transition);
+        }
+
+        .nav__link:hover::after {
+            width: 100%;
+        }
+
+        .nav__link--cta {
+            background-color: #C9A35C;
+            color: #2C3E50;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0;
+            border: 2px solid #C9A35C;
+        }
+
+        .nav__link--cta::after {
+            display: none;
+        }
+
+        .nav__link--cta:hover {
+            background-color: transparent;
+            color: #C9A35C;
+        }
+
+        .nav__toggle,
+        .nav__close {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #C9A35C;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            padding: 240px 0 100px;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            filter: grayscale(100%);
+            z-index: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.92) 0%, rgba(26, 37, 47, 0.95) 100%);
+            z-index: 1;
+        }
+
+        .hero__container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero__content {
+            text-align: center;
+        }
+
+        .hero__subtitle {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #C9A35C;
+            margin-bottom: 1rem;
+        }
+
+        .hero__title {
+            font-family: var(--font-secondary);
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: #ECF0F1;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero__description {
+            font-size: 1.25rem;
+            color: #95A5A6;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero__buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero__image {
+            display: none;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 5rem;
+            padding: 3rem 0;
+            border-top: 3px solid #C9A35C;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .stat.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stat__number {
+            font-family: var(--font-secondary);
+            font-size: 3rem;
+            font-weight: 700;
+            color: #C9A35C;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat__label {
+            font-size: 0.875rem;
+            color: #95A5A6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== SERVICES SECTION ========== */
+        .services {
+            padding: 100px 0;
+            background-color: #2C3E50;
+        }
+
+        .services__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: #34495E;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            border: 2px solid rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(30px);
+            text-align: center;
+        }
+
+        .service-card.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: #C9A35C;
+            background-color: #2C3E50;
+        }
+
+        .service-card__icon {
+            width: 70px;
+            height: 70px;
+            background-color: #C9A35C;
+            color: #2C3E50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .service-card__title {
+            font-family: var(--font-secondary);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ECF0F1;
+            margin-bottom: 1rem;
+        }
+
+        .service-card__description {
+            color: #95A5A6;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .service-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #C9A35C;
+            transition: var(--transition);
+            justify-content: center;
+        }
+
+        .service-card__link:hover {
+            gap: 1rem;
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .about::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            filter: grayscale(100%);
+            z-index: 0;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(44, 62, 80, 0.88);
+            z-index: 1;
+        }
+
+        .about__grid {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about__image {
+            display: none;
+        }
+
+        .about__content {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease;
+            text-align: center;
+        }
+
+        .about__content.aos-animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about__content .section__subtitle {
+            text-align: center;
+        }
+
+        .about__content .section__title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .about__text {
+            color: #95A5A6;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about__features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-items: center;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+        }
+
+        .feature i {
+            color: #C9A35C;
+            font-size: 1.25rem;
+        }
+
+        /* ========== TEAM SECTION ========== */
+        .team {
+            padding: 100px 0;
+            background-color: #2C3E50;
+        }
+
+        .team__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background-color: #34495E;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            border: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .team-card.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: #C9A35C;
+        }
+
+        .team-card__image {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .team-card__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-card__image img {
+            transform: scale(1.05);
+        }
+
+        .team-card__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(13, 13, 13, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-card__overlay {
+            opacity: 1;
+        }
+
+        .team-card__contact {
+            background-color: #C9A35C;
+            color: #2C3E50;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            border: 2px solid #C9A35C;
+        }
+
+        .team-card__contact:hover {
+            background-color: transparent;
+            color: #C9A35C;
+        }
+
+        .team-card__content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .team-card__role {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #C9A35C;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card__name {
+            font-family: var(--font-secondary);
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #ECF0F1;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card__specialty {
+            font-weight: 600;
+            color: var(--color-gray-dark);
+            margin-bottom: 1rem;
+        }
+
+        .team-card__description {
+            color: #95A5A6;
+            line-height: 1.8;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta {
+            padding: 100px 0;
+            color: #ECF0F1;
+            position: relative;
+        }
+
+        .cta::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            filter: grayscale(100%);
+            z-index: 0;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(44, 62, 80, 0.85);
+            z-index: 1;
+        }
+
+        .cta__content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta__content.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cta__title {
+            font-family: var(--font-secondary);
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #ECF0F1;
+        }
+
+        .cta__description {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        /* ========== CONTACT SECTION ========== */
+        .contact {
+            padding: 100px 0;
+            background-color: #2C3E50;
+        }
+
+        .contact .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== GOOGLE MAPS SECTION ========== */
+        .map-section {
+            padding: 0;
+            background-color: #2C3E50;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 500px;
+            position: relative;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%);
+        }
+
+        .contact__grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact__form {
+            background-color: #34495E;
+            padding: 3rem;
+            border-radius: 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease;
+            border: 2px solid #C9A35C;
+            border-left: 5px solid #C9A35C;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact__form.aos-animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .form__group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form__row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form__group label {
+            display: block;
+            font-weight: 600;
+            color: #ECF0F1;
+            margin-bottom: 0.5rem;
+        }
+
+        .form__group input,
+        .form__group select,
+        .form__group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #C9A35C;
+            border-radius: 0;
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #34495E;
+            color: #ECF0F1;
+        }
+
+        .form__group input:focus,
+        .form__group select:focus,
+        .form__group textarea:focus {
+            outline: none;
+            border-color: #C9A35C;
+            background-color: #3E5771;
+            box-shadow: 0 0 0 3px rgba(201, 163, 92, 0.1);
+        }
+
+        .form__group textarea {
+            resize: vertical;
+        }
+
+        .contact__info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact__info.aos-animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .contact-info-card {
+            background-color: #34495E;
+            padding: 2rem;
+            border-radius: 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 2px solid #C9A35C;
+            border-left: 5px solid #C9A35C;
+            transition: var(--transition);
+        }
+
+        .contact-info-card:hover {
+            border-color: #C9A35C;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(201, 163, 92, 0.2);
+        }
+
+        .contact-info-card__icon {
+            width: 50px;
+            height: 50px;
+            background-color: #C9A35C;
+            color: #2C3E50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .contact-info-card h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #ECF0F1;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info-card p {
+            color: #95A5A6;
+            line-height: 1.8;
+        }
+
+        .contact-info-card a {
+            color: #C9A35C;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .contact-info-card a:hover {
+            color: #B49451;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background-color: var(--color-bg-darker);
+            color: #ECF0F1;
+            padding: 4rem 0 2rem;
+            border-top: 3px solid #C9A35C;
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer__text {
+            color: #95A5A6;
+            line-height: 1.8;
+            margin-top: 1rem;
+        }
+
+        .footer__title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer__links li,
+        .footer__contact li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer__links a,
+        .footer__contact li {
+            color: #95A5A6;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer__links a:hover {
+            color: #C9A35C;
+        }
+
+        .footer__contact i {
+            color: #C9A35C;
+        }
+
+        .footer__bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 3px solid #C9A35C;
+        }
+
+        .footer__bottom p {
+            color: #95A5A6;
+            font-size: 0.875rem;
+        }
+
+        /* ========== FLOATING WHATSAPP ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: #2C3E50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* ========== WHATSAPP MODAL ========== */
+        .whatsapp-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .whatsapp-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .whatsapp-modal__content {
+            background-color: #2C3E50;
+            border-radius: 0;
+            max-width: 550px;
+            width: 90%;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: var(--transition);
+            border: 3px solid #C9A35C;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .whatsapp-modal.active .whatsapp-modal__content {
+            transform: scale(1);
+        }
+
+        .whatsapp-modal__header {
+            background-color: #C9A35C;
+            color: #2C3E50;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #2C3E50;
+        }
+
+        .whatsapp-modal__header h3 {
+            font-size: 1.375rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .whatsapp-modal__close {
+            background: none;
+            border: none;
+            color: #2C3E50;
+            font-size: 1.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .whatsapp-modal__close:hover {
+            transform: rotate(90deg);
+            color: #C9A35C;
+        }
+
+        .whatsapp-modal__body {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background-color: #2C3E50;
+        }
+
+        .whatsapp-option {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            background-color: #34495E;
+            border-radius: 0;
+            transition: var(--transition);
+            border-left: 5px solid #C9A35C;
+            border: 2px solid #4A5F7F;
+            border-left: 5px solid #C9A35C;
+        }
+
+        .whatsapp-option:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            background-color: rgba(0, 0, 0, 0.02);
+            border-left-color: #25D366;
+        }
+
+        .whatsapp-option__icon {
+            width: 65px;
+            height: 65px;
+            background-color: rgba(0, 0, 0, 0.05);
+            color: #C9A35C;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            border: 2px solid #C9A35C;
+        }
+
+        .whatsapp-option__info {
+            flex: 1;
+        }
+
+        .whatsapp-option__info h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ECF0F1;
+            margin-bottom: 0.5rem;
+        }
+
+        .whatsapp-option__info p {
+            font-size: 0.875rem;
+            color: #95A5A6;
+            font-weight: 600;
+        }
+
+        .whatsapp-option__whatsapp {
+            font-size: 2.25rem;
+            color: #25D366;
+        }
+
+        /* ========== FALLOS CAROUSEL ========== */
+        .fallos {
+            padding: 100px 0;
+            background-color: #2C3E50;
+            overflow: hidden;
+        }
+
+        .fallos__header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .carousel {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        .carousel__track-container {
+            overflow: hidden;
+            border-radius: 0;
+        }
+
+        .carousel__track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel__slide {
+            min-width: 100%;
+            padding: 0 15px;
+        }
+
+        .fallo-card {
+            background-color: #2C3E50;
+            border: 2px solid #4A5F7F;
+            border-left: 5px solid #C9A35C;
+            padding: 3rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .fallo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .fallo-card__icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 0, 0, 0.05);
+            color: #C9A35C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 2px solid #C9A35C;
+        }
+
+        .fallo-card__title {
+            font-family: var(--font-secondary);
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #ECF0F1;
+            line-height: 1.3;
+        }
+
+        .fallo-card__description {
+            color: #95A5A6;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .fallo-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: #C9A35C;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.875rem;
+        }
+
+        .fallo-card__link:hover {
+            gap: 1rem;
+        }
+
+        .fallo-card__link i {
+            transition: var(--transition);
+        }
+
+        .fallo-card:hover .fallo-card__link i {
+            transform: translateX(5px);
+        }
+
+        .carousel__button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #C9A35C;
+            color: #2C3E50;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .carousel__button:hover {
+            background-color: #ECF0F1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel__button--left {
+            left: 0;
+        }
+
+        .carousel__button--right {
+            right: 0;
+        }
+
+        .carousel__indicators {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .carousel__indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #34495E;
+            border: 2px solid var(--color-gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel__indicator.active {
+            background-color: #C9A35C;
+            border-color: #C9A35C;
+            transform: scale(1.2);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media screen and (max-width: 968px) {
+            .section__title {
+                font-size: 2rem;
+            }
+
+            .contact__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero__title {
+                font-size: 2.5rem;
+            }
+
+            .hero__image {
+                order: -1;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .cta__title {
+                font-size: 2rem;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            /* Centrar logo en mobile */
+            .header {
+                background-color: transparent !important;
+                box-shadow: none;
+                position: fixed !important;
+                top: 0 !important;
+                transform: none !important;
+                transition: var(--transition) !important;
+            }
+
+            .header.scrolled {
+                background-color: rgba(44, 62, 80, 0.98) !important;
+                box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+                height: 95px;
+                padding: 0.75rem 0;
+                position: relative;
+            }
+
+            .logo-wrapper {
+                text-align: center;
+                align-items: center;
+                grid-column: 2;
+            }
+
+            .nav__toggle {
+                grid-column: 3;
+                justify-self: end;
+            }
+
+            .nav__menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: #2C3E50;
+                padding: 6rem 2rem;
+                box-shadow: -2px 0 20px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+            }
+
+            .nav__menu.show-menu {
+                right: 0;
+            }
+
+            .nav__menu.show-menu ~ .nav__toggle {
+                display: none;
+            }
+
+            .nav__list {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+            }
+
+            .nav__toggle,
+            .nav__close {
+                display: block;
+            }
+
+            .nav__toggle {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                margin-right: 2.5rem;
+            }
+
+            .nav__close {
+                position: absolute;
+                top: 2rem;
+                right: 2rem;
+            }
+
+            .hero {
+                padding: 175px 0 60px;
+            }
+
+            .hero__title {
+                font-size: 2rem;
+                text-align: center;
+            }
+
+            .hero__subtitle {
+                text-align: center;
+            }
+
+            .hero__description {
+                font-size: 1rem;
+                text-align: center;
+            }
+
+            .hero__buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            /* Centrar tarjetas de servicios */
+            .services__grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Centrar tarjetas de equipo */
+            .team-card__content {
+                text-align: center;
+            }
+
+            .form__row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact__form .form__group label {
+                text-align: center;
+            }
+
+            .contact__form .form__group input,
+            .contact__form .form__group select,
+            .contact__form .form__group textarea {
+                text-align: center;
+            }
+
+            /* Centrar footer en mobile */
+            .footer__grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer .logo-wrapper {
+                justify-content: center;
+                margin: 0 auto 1rem;
+            }
+
+            .footer__links,
+            .footer__contact {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer__links a,
+            .footer__contact li {
+                justify-content: center;
+            }
+
+            .about__image img {
+                height: 400px;
+            }
+
+            /* Centrar stats */
+            .stats {
+                text-align: center;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat__number {
+                font-size: 2.5rem;
+            }
+
+            .whatsapp-option {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .team__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-wrapper img {
+                height: 55px;
+            }
+
+            .carousel {
+                padding: 0 40px;
+            }
+
+            .carousel__button {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .fallo-card {
+                padding: 2rem;
+            }
+
+            .fallo-card__title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER / NAVBAR -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="Traiber & Slipak - Estudio Jurídico">
+            </div>
+            
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#inicio" class="nav__link">INICIO</a></li>
+                    <li class="nav__item"><a href="#servicios" class="nav__link">SERVICIOS</a></li>
+                    <li class="nav__item"><a href="#nosotros" class="nav__link">NOSOTROS</a></li>
+                    <li class="nav__item"><a href="#equipo" class="nav__link">SOCIOS</a></li>
+                    <li class="nav__item"><a href="#fallos" class="nav__link">FALLOS</a></li>
+                    <li class="nav__item"><a href="#contacto" class="nav__link nav__link--cta">CONTACTO</a></li>
+                </ul>
+                
+                <div class="nav__close" id="nav-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero__container container">
+            <div class="hero__content">
+                <span class="hero__subtitle">ESTUDIO JURÍDICO</span>
+                <h1 class="hero__title">Claridad, Rigor Jurídico y Trato Humano</h1>
+                <p class="hero__description">
+                    Asesoramos a personas que necesitan claridad, rigor jurídico y un trato humano en momentos de conflicto laboral o de salud.
+                </p>
+                <div class="hero__buttons">
+                    <a href="#contacto" class="btn btn--primary">
+                        <i class="fab fa-whatsapp"></i> Consulta Gratis
+                    </a>
+                    <a href="#servicios" class="btn btn--secondary">
+                        Ver Servicios
+                    </a>
+                </div>
+            </div>
+            <div class="hero__image">
+                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80" alt="Estudio Jurídico">
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats container">
+            <div class="stat" data-aos="fade-up" data-aos-delay="0">
+                <div class="stat__number">10+</div>
+                <div class="stat__label">Años de Experiencia</div>
+            </div>
+            <div class="stat" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat__number">1200+</div>
+                <div class="stat__label">Casos Resueltos</div>
+            </div>
+            <div class="stat" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat__number">98%</div>
+                <div class="stat__label">Tasa de Éxito</div>
+            </div>
+            <div class="stat" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat__number">100%</div>
+                <div class="stat__label">Compromiso</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS SECTION -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section__header" data-aos="fade-up">
+                <span class="section__subtitle">ÁREAS DE PRÁCTICA</span>
+                <h2 class="section__title">Servicios Especializados</h2>
+                <p class="section__description">
+                    Atención profesional directa por los abogados titulares. Cada caso se analiza con rigor jurídico y acompañamiento cercano.
+                </p>
+            </div>
+
+            <div class="services__grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="service-card__icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="service-card__title">Derecho Laboral</h3>
+                    <p class="service-card__description">
+                        Despidos · Incorrecta registración · Diferencias salariales · Enfermedades profesionales · 
+                        Accidentes de trabajo · Discriminación · Violencia laboral · Medidas urgentes · 
+                        Acoso laboral · Reclamos indemnizatorios.
+                    </p>
+                    <a href="#contacto" class="service-card__link">
+                        Consultar <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card__icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="service-card__title">Amparos de Salud</h3>
+                    <p class="service-card__description">
+                        Medicamentos de alto costo · Rehabilitaciones · Internaciones · 
+                        Prestaciones de discapacidad · Tratamientos urgentes.
+                    </p>
+                    <a href="#contacto" class="service-card__link">
+                        Consultar <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card__icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3 class="service-card__title">Sucesiones</h3>
+                    <p class="service-card__description">
+                        Acompañamiento claro y proceso previsible. Tramitación de sucesiones, declaratoria de herederos 
+                        y resolución de conflictos hereditarios con atención personalizada.
+                    </p>
+                    <a href="#contacto" class="service-card__link">
+                        Consultar <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="about__grid">
+                <div class="about__image" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Oficina">
+                    <div class="about__badge">
+                        <div class="about__badge-number">10+</div>
+                        <div class="about__badge-text">Años de Experiencia</div>
+                    </div>
+                </div>
+                
+                <div class="about__content" data-aos="fade-left">
+                    <span class="section__subtitle">ACERCA DE NOSOTROS</span>
+                    <h2 class="section__title">Compromiso con la Excelencia Legal</h2>
+                    <p class="about__text">
+                        En Traiber & Slipak combinamos más de una década de experiencia 
+                        con un enfoque personalizado y estratégico para cada caso. Nuestro 
+                        estudio se caracteriza por brindar soluciones jurídicas efectivas, 
+                        priorizando siempre los intereses y la tranquilidad de nuestros clientes.
+                    </p>
+                    <p class="about__text">
+                        Entendemos que cada situación legal es única y requiere un análisis 
+                        profundo y dedicación exclusiva. Por eso, nos comprometemos a ofrecer 
+                        un servicio de máxima calidad, con transparencia, ética profesional 
+                        y resultados medibles.
+                    </p>
+
+                    <div class="about__features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Comunicación clara y permanente</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Análisis jurídico profundo en cada caso</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Confidencialidad absoluta</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Enfoque integral con confianza y precisión</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Honorarios previsibles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section class="team" id="equipo">
+        <div class="container">
+            <div class="section__header" data-aos="fade-up">
+                <span class="section__subtitle">NUESTRO EQUIPO</span>
+                <h2 class="section__title">Socios Fundadores</h2>
+                <p class="section__description">
+                    Profesionales con amplia trayectoria y especialización en diversas áreas del derecho.
+                </p>
+            </div>
+
+            <div class="team__grid">
+                <div class="team-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="team-card__image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Dr. Traiber">
+                        <div class="team-card__overlay">
+                            <a href="#contacto" class="team-card__contact">
+                                <i class="fab fa-whatsapp"></i> Contactar
+                            </a>
+                        </div>
+                    </div>
+                    <div class="team-card__content">
+                        <span class="team-card__role">Socio Fundador</span>
+                        <h3 class="team-card__name">Sergio Fabián Traiber</h3>
+                        <p class="team-card__specialty">Especialista en Derecho Laboral</p>
+                        <p class="team-card__description">
+                            Amplia experiencia en conflictos laborales, despidos, enfermedades profesionales 
+                            y defensa de derechos de trabajadores.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-card__image">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80" alt="Dra. Slipak">
+                        <div class="team-card__overlay">
+                            <a href="#contacto" class="team-card__contact">
+                                <i class="fab fa-whatsapp"></i> Contactar
+                            </a>
+                        </div>
+                    </div>
+                    <div class="team-card__content">
+                        <span class="team-card__role">Socia Fundadora</span>
+                        <h3 class="team-card__name">Romina Melisa Slipak</h3>
+                        <p class="team-card__specialty">Especialista en Amparos de Salud y Sucesiones</p>
+                        <p class="team-card__description">
+                            Experiencia destacada en amparos de salud, medicamentos de alto costo, 
+                            tratamientos urgentes y tramitaciones sucesorias.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FALLOS IMPORTANTES SECTION -->
+    <section class="fallos" id="fallos">
+        <div class="container">
+            <div class="fallos__header" data-aos="fade-up">
+                <span class="section__subtitle">CASOS DESTACADOS</span>
+                <h2 class="section__title">Fallos Judiciales Importantes</h2>
+                <p class="section__description">
+                    Resultados concretos que demuestran nuestra capacidad para defender 
+                    eficazmente los derechos de nuestros clientes ante la justicia.
+                </p>
+            </div>
+
+            <div class="carousel">
+                <button class="carousel__button carousel__button--left" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="carousel__track-container">
+                    <div class="carousel__track" id="carouselTrack">
+                        <!-- Slide 1 -->
+                        <div class="carousel__slide">
+                            <div class="fallo-card">
+                                <div class="fallo-card__icon">
+                                    <i class="fas fa-gavel"></i>
+                                </div>
+                                <h3 class="fallo-card__title">Tutela urgente: ordenan pagar $25 millones en tres días</h3>
+                                <p class="fallo-card__description">
+                                    Medida cautelar exitosa que logró el pago inmediato de indemnización 
+                                    por despido mediante tutela urgente. Un fallo que sienta precedente 
+                                    en la protección de derechos laborales con resultados inmediatos.
+                                </p>
+                                <a href="https://share.google/X6WO149mixBkm4iNA" target="_blank" class="fallo-card__link">
+                                    Ver Fallo Completo <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="carousel__slide">
+                            <div class="fallo-card">
+                                <div class="fallo-card__icon">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <h3 class="fallo-card__title">Hammurabi online - Publicación en Revista Especializada</h3>
+                                <p class="fallo-card__description">
+                                    Reconocimiento profesional a través de la publicación de caso destacado 
+                                    en Hammurabi Online, prestigiosa revista jurídica argentina. Análisis 
+                                    detallado de estrategia legal exitosa en materia laboral.
+                                </p>
+                                <a href="https://share.google/6NbxKpCGRA60c0qLE" target="_blank" class="fallo-card__link">
+                                    Leer Publicación <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="carousel__slide">
+                            <div class="fallo-card">
+                                <div class="fallo-card__icon">
+                                    <i class="fas fa-file-contract"></i>
+                                </div>
+                                <h3 class="fallo-card__title">Medida autosatisfactiva: Pago ordenado por despido según art. 247 LCT</h3>
+                                <p class="fallo-card__description">
+                                    Sentencia favorable que ordena a cooperativa el pago inmediato de 
+                                    conceptos por despido. Aplicación efectiva del artículo 247 de la 
+                                    Ley de Contrato de Trabajo mediante medida autosatisfactiva.
+                                </p>
+                                <a href="https://share.google/MakPJ8rkEjZSeyk3N" target="_blank" class="fallo-card__link">
+                                    Ver en Microjuris <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel__button carousel__button--right" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="carousel__indicators">
+                    <span class="carousel__indicator active" data-slide="0"></span>
+                    <span class="carousel__indicator" data-slide="1"></span>
+                    <span class="carousel__indicator" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta__content" data-aos="fade-up">
+                <h2 class="cta__title">¿Necesita Asesoramiento Legal?</h2>
+                <p class="cta__description">
+                    Consulte su caso ahora y obtenga un diagnóstico sin costo. 
+                    Nuestros especialistas están listos para ayudarlo.
+                </p>
+                <a href="#contacto" class="btn btn--primary btn--large">
+                    <i class="fab fa-whatsapp"></i> Consulta Gratis
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOOGLE MAPS SECTION -->
+    <section class="map-section">
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.016888192607!2d-58.38375908477058!3d-34.60373498045883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccacf7cb16c1f%3A0x9c1b7e9b9b5a0!2sAv.%20Corrientes%201234%2C%20C1043%20CABA!5e0!3m2!1ses!2sar!4v1234567890123!5m2!1ses!2sar" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="section__header" data-aos="fade-up">
+                <span class="section__subtitle">CONTACTO</span>
+                <h2 class="section__title">Conversemos sobre su Caso</h2>
+                <p class="section__description">
+                    Complete el formulario y nos pondremos en contacto a la brevedad para evaluar su situación.
+                </p>
+            </div>
+
+            <div class="contact__grid">
+                <div class="contact__form" data-aos="fade-right">
+                    <form id="contactForm">
+                        <div class="form__group">
+                            <label for="name">Nombre y Apellido</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+
+                            <div class="form__group">
+                                <label for="phone">Teléfono</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="area">Área de Consulta</label>
+                            <select id="area" name="area" required>
+                                <option value="">Seleccione una opción</option>
+                                <option value="laboral">Derecho Laboral</option>
+                                <option value="familia">Derecho de Familia</option>
+                                <option value="sucesiones">Sucesiones</option>
+                                <option value="pymes">Asesoramiento a Pymes</option>
+                                <option value="otro">Otra Consulta</option>
+                            </select>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="message">Describa su Caso</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--full">
+                            Enviar Consulta <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="contact__info" data-aos="fade-left">
+                    <div class="contact-info-card">
+                        <div class="contact-info-card__icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Ubicación</h4>
+                        <p>Av. Corrientes 1234, Piso 5<br>Ciudad Autónoma de Buenos Aires</p>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-info-card__icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h4>WhatsApp</h4>
+                        <p>
+                            Sergio Traiber: <a href="https://wa.me/5491166041963">11 6604-1963</a><br>
+                            Romina Slipak: <a href="https://wa.me/5492616934680">261 693-4680</a>
+                        </p>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-info-card__icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Horario de Atención</h4>
+                        <p>Lunes a Viernes: 9:00 - 18:00<br>Sábados: 10:00 - 13:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__col">
+                    <div class="logo-wrapper">
+                        <img src="logo.png" alt="Traiber & Slipak - Estudio Jurídico">
+                    </div>
+                    <p class="footer__text">
+                        Asesoramos a personas que necesitan claridad, rigor jurídico y un trato humano en momentos de conflicto laboral o de salud.
+                    </p>
+                </div>
+
+                <div class="footer__col">
+                    <h4 class="footer__title">Navegación</h4>
+                    <ul class="footer__links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#equipo">Socios</a></li>
+                        <li><a href="#fallos">Fallos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__col">
+                    <h4 class="footer__title">Servicios</h4>
+                    <ul class="footer__links">
+                        <li><a href="#servicios">Derecho Laboral</a></li>
+                        <li><a href="#servicios">Amparos de Salud</a></li>
+                        <li><a href="#servicios">Sucesiones</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__col">
+                    <h4 class="footer__title">Contacto</h4>
+                    <ul class="footer__contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            Av. Corrientes 1234, CABA
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            11 6604-1963 / 261 693-4680
+                        </li>
+                        <li>
+                            <i class="fab fa-facebook"></i>
+                            <a href="https://facebook.com/EstudioTraiberSlipak" target="_blank">Estudio Traiber & Slipak</a>
+                        </li>
+                        <li>
+                            <i class="fab fa-instagram"></i>
+                            <a href="https://instagram.com/traiberslipak" target="_blank">@traiberslipak</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>&copy; 2025 Traiber & Slipak - Estudio Jurídico. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <div class="whatsapp-float" id="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <!-- WHATSAPP MODAL -->
+    <div class="whatsapp-modal" id="whatsapp-modal">
+        <div class="whatsapp-modal__content">
+            <div class="whatsapp-modal__header">
+                <h3>Seleccione un Socio</h3>
+                <button class="whatsapp-modal__close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="whatsapp-modal__body">
+                <a href="https://wa.me/5491166041963?text=Hola%2C%20quisiera%20hacer%20una%20consulta%20legal" class="whatsapp-option" target="_blank">
+                    <div class="whatsapp-option__icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="whatsapp-option__info">
+                        <h4>Sergio Fabián Traiber</h4>
+                        <p>Derecho Laboral</p>
+                    </div>
+                    <i class="fab fa-whatsapp whatsapp-option__whatsapp"></i>
+                </a>
+
+                <a href="https://wa.me/5492616934680?text=Hola%2C%20quisiera%20hacer%20una%20consulta%20legal" class="whatsapp-option" target="_blank">
+                    <div class="whatsapp-option__icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="whatsapp-option__info">
+                        <h4>Romina Melisa Slipak</h4>
+                        <p>Amparos de Salud y Sucesiones</p>
+                    </div>
+                    <i class="fab fa-whatsapp whatsapp-option__whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // ========== NAVIGATION MENU ==========
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const navClose = document.getElementById('nav-close');
+        const navLinks = document.querySelectorAll('.nav__link');
+
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.add('show-menu');
+            });
+        }
+
+        if (navClose) {
+            navClose.addEventListener('click', () => {
+                navMenu.classList.remove('show-menu');
+            });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show-menu');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        const header = document.getElementById('header');
+
+        function scrollHeader() {
+            if (window.scrollY >= 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', scrollHeader);
+
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ========== WHATSAPP MODAL ==========
+        const whatsappFloat = document.getElementById('whatsapp-float');
+        const whatsappModal = document.getElementById('whatsapp-modal');
+        const modalClose = document.getElementById('modal-close');
+
+        if (whatsappFloat) {
+            whatsappFloat.addEventListener('click', () => {
+                whatsappModal.classList.add('active');
+            });
+        }
+
+        if (modalClose) {
+            modalClose.addEventListener('click', () => {
+                whatsappModal.classList.remove('active');
+            });
+        }
+
+        if (whatsappModal) {
+            whatsappModal.addEventListener('click', (e) => {
+                if (e.target === whatsappModal) {
+                    whatsappModal.classList.remove('active');
+                }
+            });
+        }
+
+        // ========== FORM SUBMISSION ==========
+        const contactForm = document.getElementById('contactForm');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(contactForm);
+                const name = formData.get('name');
+                const email = formData.get('email');
+                const phone = formData.get('phone');
+                const area = formData.get('area');
+                const message = formData.get('message');
+                
+                const whatsappMessage = `Hola, soy ${name}.%0A%0A*Email:* ${email}%0A*Teléfono:* ${phone}%0A*Área de Consulta:* ${area}%0A%0A*Mensaje:*%0A${message}`;
+                
+                const whatsappNumber = '5491112345678';
+                
+                window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`, '_blank');
+                
+                contactForm.reset();
+                
+                alert('Redirigiendo a WhatsApp...');
+            });
+        }
+
+        // ========== SCROLL ANIMATIONS ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('aos-animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-aos]').forEach(element => {
+            observer.observe(element);
+        });
+
+        // ========== ACTIVE SECTION HIGHLIGHT ==========
+        const sections = document.querySelectorAll('section[id]');
+
+        function scrollActive() {
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(current => {
+                const sectionHeight = current.offsetHeight;
+                const sectionTop = current.offsetTop - 100;
+                const sectionId = current.getAttribute('id');
+                
+                const navLink = document.querySelector('.nav__link[href*=' + sectionId + ']');
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    if (navLink) {
+                        document.querySelectorAll('.nav__link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        navLink.classList.add('active');
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('scroll', scrollActive);
+
+        // ========== CAROUSEL FUNCTIONALITY ==========
+        const track = document.getElementById('carouselTrack');
+        const slides = Array.from(track.children);
+        const nextButton = document.getElementById('nextBtn');
+        const prevButton = document.getElementById('prevBtn');
+        const indicators = document.querySelectorAll('.carousel__indicator');
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function updateCarousel() {
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            track.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
+            
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        nextButton.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        });
+
+        prevButton.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        });
+
+        indicators.forEach(indicator => {
+            indicator.addEventListener('click', () => {
+                currentSlide = parseInt(indicator.getAttribute('data-slide'));
+                updateCarousel();
+            });
+        });
+
+        // Auto-play carousel
+        let autoplayInterval = setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }, 5000);
+
+        // Pause autoplay on hover
+        const carousel = document.querySelector('.carousel');
+        carousel.addEventListener('mouseenter', () => {
+            clearInterval(autoplayInterval);
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+            autoplayInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            }, 5000);
+        });
+
+        // Update carousel on window resize
+        window.addEventListener('resize', updateCarousel);
+
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+    </script>
+</body>
+</html>
